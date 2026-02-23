@@ -1,0 +1,31 @@
+# workflow/Snakefile
+"""
+UPGF E. coli production pipeline – complete ECOR72 run.
+All rules are modular and checkpoint‑driven.
+"""
+from snakemake.utils import min_version
+min_version("8.0")
+
+# Include all rule modules
+include: "rules/00_prepare.smk"
+include: "rules/01_download.smk"
+include: "rules/02_qc.smk"
+include: "rules/03_annotate.smk"
+include: "rules/04_pangenome.smk"
+include: "rules/05_amr.smk"
+include: "rules/06_variants.smk"
+include: "rules/07_features.smk"
+include: "rules/08_ml.smk"
+
+# -------------------------------------------------------------------
+# Master target: everything needed for publication‑ready ECOR72 analysis
+# (HTML report is generated separately via --report flag)
+rule all:
+    input:
+        "results/qc/ecoli/ecor72_qc.done",
+        "results/annotation/ecoli/ecor72_annotated.done",
+        "results/pangenome/ecor72/gene_presence_absence.csv",
+        "results/amr/ecoli/ecor72_amr.done",
+        "results/variants/ecoli/ecor72_variants.done",
+        "results/features/ecor72_features.parquet",
+        "results/ml/ecor72/baseline.done"

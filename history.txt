@@ -1,0 +1,1 @@
+tree -I 'data|extras|outputs|.venv|__pycache__'

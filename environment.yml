@@ -1,0 +1,44 @@
+# environment.yml
+# UPGF production base environment (Python 3.12.10 + full Snakemake + core bio tools)
+
+name: pipeline
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  # Python pinned as requested
+  - python=3.12.10
+  - pip
+
+  # Full Snakemake (not minimal)
+  - snakemake>=8,<9
+
+  # Core Python libs used by the pipeline code
+  - pyyaml>=6
+  - pydantic>=2,<3
+  - pandas>=2
+  - pyarrow>=14
+  - numpy>=1.26
+  - requests>=2
+  - tenacity>=8
+  - tqdm>=4
+  - rich>=13
+
+  # --- Core bioinformatics tools (installed in base image) ---
+  - bwa-mem2
+  - samtools
+  - bcftools
+  - htslib
+  - fastp
+  - sra-tools
+  - prokka
+  - snpeff
+  - ncbi-amrfinderplus
+  - mash
+  - fastqc
+  - multiqc
+  - mlst
+  - abricate
+  - blast
+  - ncbi-datasets-cli

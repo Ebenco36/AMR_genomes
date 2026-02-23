@@ -1,0 +1,7 @@
+# config/datasets/ecoli_case_study.yaml
+---
+species: "Escherichia coli"
+description: "Full E. coli collection from large_merged.parquet"
+samples_output: "config/samples/ecoli_all.tsv"
+filter:
+  Assembly Accession: "not null"

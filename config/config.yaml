@@ -1,0 +1,37 @@
+# config/config.yaml
+---
+metadata: "data/metadata/large_merged.parquet"
+case_study: "ecoli"          # switch between case studies defined in datasets/
+
+genomes_dir: "data/genomes"
+results_dir: "results"
+
+samples:
+  ecoli_all: "config/samples/ecoli_all.tsv"
+  ecoli_ecor72: "config/samples/ecoli_ecor72.tsv"
+
+datasets:
+  ecoli:
+    species_filter: "Escherichia coli"
+    assembly_levels: ["Complete", "Chromosome", "Scaffold", "Contig"]   # all
+    # optional extra filters
+    exclude_if_no_assembly: true
+
+download:
+  assembly_source: "ncbi-datasets"   # ncbi-datasets-cli
+  retries: 3
+  delay: 2
+
+panaroo:
+  mode: "strict"      # strict, sensitive, pan
+  core_threshold: 0.95
+  cleanup: true
+
+amr:
+  tool: "amrfinderplus"
+  plus_opts: "--plus"   # include Plus genes
+  organism: "Escherichia coli"
+  threads: 4
+
+feature_table:
+  output: "results/features/ecor72_features.parquet"

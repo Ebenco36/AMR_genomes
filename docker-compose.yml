@@ -1,0 +1,38 @@
+services:
+  factory:
+    build:
+      context: .
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: upgf:prod
+    working_dir: /work
+    init: true
+    shm_size: "2gb"
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./:/work
+      - ./data:/work/data
+      - ./results:/work/results
+      - ./runs:/work/runs
+      - ./logs:/work/logs          # logs are persisted here
+      - ./.snakemake:/work/.snakemake
+      - ./.cache:/work/.cache
+    environment:
+      - UPGF_CACHE_DIR=/work/.cache
+      - PYTHONUNBUFFERED=1
+      - TZ=Europe/Berlin
+    command:
+      - snakemake
+      - --cores
+      - all
+      - --use-conda
+      - --conda-prefix
+      - /work/.snakemake/conda
+      - --rerun-incomplete
+      - --keep-going
+      - --printshellcmds
+      - --latency-wait
+      - "60"
+      - --report
+      - logs/snakemake_report_${TIMESTAMP}.html

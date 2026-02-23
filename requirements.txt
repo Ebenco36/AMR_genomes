@@ -1,0 +1,25 @@
+# requirements-base.txt
+# Core data science
+pandas>=2.2.0
+pyarrow>=14.0.0
+numpy>=1.26.0
+
+# Machine learning (baseline models)
+scikit-learn>=1.4.0
+joblib>=1.3.0
+
+# Biopython for exact GC calculation (optional, remove if you use the fast estimator)
+biopython>=1.81
+
+# YAML/JSON handling
+pyyaml>=6.0
+
+# Snakemake is already installed via conda, but we need these for the report
+snakemake>=8.0.0
+
+# For HTML reports and logging
+jinja2>=3.1.0
+
+# Utility
+tqdm>=4.66.0
+requests>=2.31.0
